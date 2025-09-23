@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../Conexion/database');
 
-const Product_v6 = sequelize.define('product_v6', {
+const Product = sequelize.define('product_v6', {
     partNumber:{
         type: DataTypes.STRING
     },
@@ -54,4 +54,4 @@ const Product_v6 = sequelize.define('product_v6', {
     }
 )
 
-module.exports=Product_v6;
+module.exports=Product;
