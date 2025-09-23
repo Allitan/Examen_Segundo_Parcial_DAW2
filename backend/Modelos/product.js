@@ -1,71 +1,57 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../Conexion/database');
 
-const Product = sequelize.define('Producto', {
-    partNumber: {
-        type: DataTypes.STRING,
-        primaryKey: true,
-        allowNull: false
+const Product_v6 = sequelize.define('product_v6', {
+    partNumber:{
+        type: DataTypes.STRING
     },
-    productType: {
-        type: DataTypes.STRING,
-        allowNull: false
+    productType:{
+        type: DataTypes.STRING
     },
-    categorycode: {
-        type: DataTypes.STRING,
-        allowNull: false
+    categorycode:{
+        type: DataTypes.STRING
     },
-    brandcode: {
-        type: DataTypes.STRING,
-        allowNull: false
+    brandcode:{
+        type: DataTypes.STRING
     },
-    familycode: {
-        type: DataTypes.STRING,
-        allowNull: true
+    familycode:{
+        type: DataTypes.STRING
     },
-    linecode: {
-        type: DataTypes.STRING,
-        allowNull: true
+    linecode:{
+        type: DataTypes.STRING
     },
-    productSegmentcode: {
-        type: DataTypes.STRING,
-        allowNull: true
+    productSegmentcode:{
+        type: DataTypes.STRING
     },
-    status: {
-        type: DataTypes.STRING,
-        allowNull: false
+    status:{
+        type: DataTypes.STRING
     },
-    value: {
-        type: DataTypes.FLOAT,
-        allowNull: false
+    value:{
+        type: DataTypes.INTEGER
     },
-    valueCurrency: {
-        type: DataTypes.STRING,
-        allowNull: false
+    valueCurrency:{
+        type: DataTypes.STRING
     },
-    defaultQuantityUnits: {
-        type: DataTypes.STRING,
-        allowNull: true
+    defaultQuantityUnits:{
+        type: DataTypes.STRING
     },
-    name: {
-        type: DataTypes.STRING,
-        allowNull: false
+    name:{
+        type: DataTypes.STRING
     },
-    description: {
-        type: DataTypes.TEXT,
-        allowNull: true
+    description:{
+        type: DataTypes.STRING
     },
-    plannerCode: {
-        type: DataTypes.STRING,
-        allowNull: true
+    plannerCode:{
+        type: DataTypes.STRING
     },
-    sourceLink: {
-        type: DataTypes.STRING,
-        allowNull: true
+    sourceLink:{
+        type: DataTypes.STRING
+    },
+},   
+    {
+        tableName: 'product_v6',
+        timestamps: false
     }
-}, {
-    tableName: 'product_v6',
-    timestamps: false
-});
+)
 
-module.exports = Product;
+module.exports=Product_v6;

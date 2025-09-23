@@ -8,13 +8,6 @@ app.use(cors())
 
 app.use(express.json())
 
-sequelize.sync({ force: false })
-    .then(() => {
-        console.log('Modelos sincronizados con la base de datos.');
-    })
-    .catch((error) => {
-        console.error('Error al sincronizar modelos:', error);
-    });
 
 app.get('/promedio-valor-por-categoria', async (req, resp) => {
     try {
