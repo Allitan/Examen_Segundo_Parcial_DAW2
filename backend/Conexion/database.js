@@ -1,7 +1,7 @@
 const { Sequelize } = require('sequelize');
 
 const sequelize = new Sequelize(
-    'segundoparcial',
+    'segundoParcial',
     'root',
     'root',
     {
@@ -15,4 +15,4 @@ sequelize.authenticate()
     .then(() => console.log('Conexion establecida'))
     .catch((error) => console.log('error de conexion' + error))
 
-module.exports = sequelize;  
+module.exports = sequelize

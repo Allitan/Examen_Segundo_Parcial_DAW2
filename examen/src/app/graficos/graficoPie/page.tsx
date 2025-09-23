@@ -15,11 +15,11 @@ const GraficoPie = ()=>{
 
     const data = {
         labels: conteoProductosData.map(item=> item.brandcode),
-        datasets: [{
+        datasets:[{
             label: 'Cantidad de Productos',
             data: conteoProductosData.map(item=> parseInt(item.total_productos)),
             backgroundColor:[
-                'rgba(255, 99, 132, 0.6)',
+                'rgba(7, 1, 3, 0.6)',
                 'rgba(54, 162, 235, 0.6)',
                 'rgba(255, 206, 86, 0.6)',
                 'rgba(75, 192, 192, 0.6)',
@@ -36,14 +36,14 @@ const GraficoPie = ()=>{
             ],
             borderWidth: 1,
         }],
-    };
+    }
 
     return (
-        <div style={{ maxWidth:'600px', margin:'auto' }}>
+        <div style={{ maxWidth:'600px', margin:'auto'}}>
             <h2>Cantidad de Productos por Marca</h2>
             <Pie data={data}/>
         </div>
     );
 };
 
-export default GraficoPie;
+export default GraficoPie

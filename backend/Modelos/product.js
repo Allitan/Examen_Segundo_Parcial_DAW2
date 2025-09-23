@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../Conexion/database');
+const sequelize = require('../Conexion/database')
 
 const Product = sequelize.define('product_v6', {
     partNumber:{

@@ -16,6 +16,7 @@
     "express": "^5.1.0",
     "mysql2": "^3.15.0",
     "nodemon": "^3.1.10",
-    "react-chartjs-2": "^5.3.0"
+    "react-chartjs-2": "^5.3.0",
+    "sequelize": "^6.37.7"
   }
 }

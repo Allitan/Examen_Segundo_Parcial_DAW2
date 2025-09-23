@@ -2,6 +2,7 @@
 import React, { createContext, useState, useEffect, useContext } from 'react'
 import axios from 'axios'
 
+
 const DataContext = createContext<any>(null)
 const API_URL = "http://localhost:5000"
 
@@ -15,29 +16,29 @@ const fetchConteoProductos= async () =>{
     return response.data.data
 };
 
-export const DataProvider = ({ children }: { children: React.ReactNode }) => {
-    const [promedioValorData, setPromedioValorData] = useState<any[] | null>(null)
-    const [conteoProductosData, setConteoProductosData] = useState<any[] | null>(null)
+export const DataProvider =({ children }: { children: React.ReactNode }) =>{
+    const [promedioValorData, setPromedioValorData] = useState<any[] |null>(null)
+    const [conteoProductosData, setConteoProductosData] = useState<any[] |null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
-    useEffect(() => {
-        const fetchData = async () => {
+    useEffect(()=>{
+        const fetchData = async()=>{
             try {
-                const [promedioData, conteoData] = await Promise.all([
+                const [promedioData, conteoData] =await Promise.all([
                     fetchPromedioValor(),
                     fetchConteoProductos()
                 ])
                 setPromedioValorData(promedioData);
                 setConteoProductosData(conteoData);
             } catch (err) {
-                setError('Error al cargar datos. Asegúrate de que tu backend esté corriendo.')
+                setError('Error al cargar datos')
             } finally {
                 setLoading(false)
             }
         };
         fetchData()
-    },[]);
+    },[])
 
     return (
         <DataContext.Provider value={{ promedioValorData, conteoProductosData, loading, error }}>
@@ -46,4 +47,4 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
     );
 };
 
-export const useData = () => useContext(DataContext);
+export const useData = () =>useContext(DataContext);
